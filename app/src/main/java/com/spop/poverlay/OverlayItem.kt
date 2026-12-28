@@ -16,16 +16,18 @@ enum class OverlayItem(val key: String, val label: String, val shownByDefault: B
     Chart("overlayShowChart", "Chart"),
     /** The flywheel (brake disc) temperature estimate, as a chip on the overlay bar. Off until asked for. */
     FlywheelTemperature("overlayShowFlywheelTemperature", "Flywheel temperature", shownByDefault = false),
-    StatusChip("overlayShowStatusChip", "Status chip", shownByDefault = false);
+    StatusChip("overlayShowStatusChip", "Status chip", shownByDefault = false),
+    /** The running workout's countdown and target, as a chip on the overlay bar. Shows only during a workout. */
+    Workout("overlayShowWorkout", "Workout");
 
     companion object {
         val defaults: Set<OverlayItem> = values().filter { it.shownByDefault }.toSet()
 
         /** The items that apply to this machine, in the order the settings list them. */
-        fun forDevice(isTread: Boolean, hasFlywheelEstimate: Boolean): List<OverlayItem> =
+        fun forDevice(isTread: Boolean, hasFlywheelEstimate: Boolean, hasWorkouts: Boolean = false): List<OverlayItem> =
             if (isTread) listOf(Incline, Speed, HeartRate, Chart, StatusChip)
             else listOfNotNull(Power, Cadence, Resistance, Speed, HeartRate, Calories, Chart,
-                FlywheelTemperature.takeIf { hasFlywheelEstimate }, StatusChip)
+                FlywheelTemperature.takeIf { hasFlywheelEstimate }, Workout.takeIf { hasWorkouts }, StatusChip)
     }
 }
 

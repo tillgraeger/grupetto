@@ -106,6 +106,10 @@ class OverlaySensorViewModel(
     val bikeControlState = sensorInterface.bikeControl?.state
         ?: MutableStateFlow(com.spop.poverlay.control.ControlState())
     fun shift(direction: Int) { sensorInterface.bikeControl?.shift(direction) }
+    private val workouts = (application as? com.spop.poverlay.GrupettoApplication)?.workouts
+    /** Null when this machine cannot run workouts. */
+    val workoutState: kotlinx.coroutines.flow.StateFlow<com.spop.poverlay.workout.WorkoutRunState>? = workouts?.state
+    fun toggleWorkoutPause() { workouts?.togglePause() }
     // Ramp speed chip on the overlay bar: shown only while ERG is running, one tap steps to the next preset.
     val rampRateLabel: Flow<String?> = bikeControlState.map {
         if (it.connected && it.mode == com.spop.poverlay.control.ControlMode.Erg) "Ramp ${it.rampRate}/s" else null

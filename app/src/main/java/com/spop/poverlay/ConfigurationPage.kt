@@ -319,7 +319,7 @@ fun ConfigurationPage(viewModel: ConfigurationViewModel) {
                     BasicSettings(Modifier.weight(2f), viewModel.isTread, bike, appConnected, running, ble, dircon, ant,
                         viewModel.antPlusSupported, antLabel, timer, showShifters,
                         background,
-                        overlayItems, OverlayItem.forDevice(viewModel.isTread, viewModel.calibrationSupported),
+                        overlayItems, OverlayItem.forDevice(viewModel.isTread, viewModel.calibrationSupported, hasWorkouts = viewModel.workouts != null),
                         hr?.let { it.name ?: it.address }, bpm, meter?.let { it.name ?: it.address }, externalWatts?.watts,
                         equipment, watts.isFinite() || cadence.isFinite(), onRequestUsb = viewModel::requestUsbAccess,
                         onOverlayItem = viewModel::setOverlayItem, onTimer = viewModel::onShowTimerWhenMinimizedClicked,

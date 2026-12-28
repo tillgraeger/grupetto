@@ -63,6 +63,9 @@ fun OverlayMinimizedContent(
     showHeartRateField: Boolean = true,
     /** The flywheel temperature chip's text, when switched on in settings (null text: the bike isn't reporting power). */
     flywheelLabel: kotlinx.coroutines.flow.Flow<String?>? = null,
+    /** The running workout, when the Workout item is switched on in settings. */
+    workoutState: kotlinx.coroutines.flow.StateFlow<com.spop.poverlay.workout.WorkoutRunState>? = null,
+    onWorkoutTap: () -> Unit = {},
     rampLabel: String? = null,
     onRampTap: () -> Unit = {},
     heartRateColor: Color,
@@ -149,6 +152,7 @@ fun OverlayMinimizedContent(
             )
         }
         if (flywheelLabel != null) FlywheelChip(flywheelLabel)
+        if (workoutState != null) WorkoutChip(workoutState, onWorkoutTap)
         statusChip()
         if (isMinimized) {
             if (showPowerField) {

@@ -73,6 +73,8 @@ fun OverlaySideContent(
     showHeartRateField: Boolean,
     flywheelLabel: kotlinx.coroutines.flow.Flow<String?>?,
     emulationLabel: String?,
+    workoutState: kotlinx.coroutines.flow.StateFlow<com.spop.poverlay.workout.WorkoutRunState>? = null,
+    onWorkoutTap: () -> Unit = {},
     rampLabel: String? = null,
     onRampTap: () -> Unit = {},
     onTimerTap: () -> Unit,
@@ -163,6 +165,7 @@ fun OverlaySideContent(
             )
         }
         if (flywheelLabel != null) FlywheelChip(flywheelLabel, leadingSpace = false)
+        if (workoutState != null) WorkoutChip(workoutState, onWorkoutTap, leadingSpace = false)
         statusChip()
     }
 }

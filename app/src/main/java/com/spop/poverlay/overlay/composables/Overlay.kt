@@ -138,6 +138,9 @@ fun Overlay(
     // Collected only by the chip itself, and only when switched on: temperature changes don't recompose the overlay.
     val flywheelLabel = sensorViewModel.flywheelLabel
         .takeIf { com.spop.poverlay.OverlayItem.FlywheelTemperature in overlayItems }
+    // Like the flywheel chip: only the chip collects the countdown.
+    val workoutState = sensorViewModel.workoutState
+        .takeIf { com.spop.poverlay.OverlayItem.Workout in overlayItems }
     val isTread by sensorViewModel.isTread.collectAsState()
     val rampLabel by sensorViewModel.rampRateLabel.collectAsState(initial = null)
     val rpm by sensorViewModel.rpmValue.collectAsState(initial = SensorValuePlaceholderText)
@@ -272,6 +275,8 @@ fun Overlay(
             showSpeedField = showSpeed,
             showHeartRateField = showHeartRate,
             flywheelLabel = flywheelLabel,
+            workoutState = workoutState,
+            onWorkoutTap = { sensorViewModel.toggleWorkoutPause() },
             statusChip = chip,
             rampLabel = rampLabel,
             onRampTap = { sensorViewModel.cycleRampRate() },
@@ -422,6 +427,8 @@ fun Overlay(
                 showSpeedField = showSpeed,
                 showHeartRateField = showHeartRate,
                 flywheelLabel = flywheelLabel,
+                workoutState = workoutState,
+                onWorkoutTap = { sensorViewModel.toggleWorkoutPause() },
                 statusChip = chip,
                 emulationLabel = sensorViewModel.emulatedModel,
                 rampLabel = rampLabel,
