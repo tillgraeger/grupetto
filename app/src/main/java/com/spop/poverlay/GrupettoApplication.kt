@@ -91,6 +91,15 @@ class GrupettoApplication : Application() {
     val grupettoCalibration by lazy { com.spop.poverlay.calibration.GrupettoCalibrationManager(this) }
     private val sensorScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
 
+    /** Timed resistance workouts; null when this machine has no resistance motor Grupetto can drive. */
+    val workouts: com.spop.poverlay.workout.WorkoutSession? by lazy {
+        sensorInterface.bikeControl?.takeIf { it.supported }?.let {
+            com.spop.poverlay.workout.WorkoutSession(
+                getSharedPreferences(com.spop.poverlay.workout.WorkoutSession.PREFERENCES, MODE_PRIVATE),
+                sensorInterface.cadence, com.spop.poverlay.workout.BikeWorkoutControl(it), sensorScope)
+        }
+    }
+
     val serialNameUpgradeNotice by lazy {
         SerialNameUpgradeNotice(getSharedPreferences("upgrade-notices", MODE_PRIVATE))
     }

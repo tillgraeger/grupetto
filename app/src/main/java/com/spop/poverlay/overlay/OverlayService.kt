@@ -97,6 +97,7 @@ class OverlayService : LifecycleEnabledService() {
     private var windowManager: WindowManager? = null
     private var dialog: OverlayDialogViewModel? = null
     private var shifterWindows: FixedShifterWindows? = null
+    private var workoutWindow: WorkoutWindow? = null
     private val bleServer by lazy { (application as GrupettoApplication).bleServer }
     private val antPlusServer by lazy { (application as GrupettoApplication).antPlusServer }
     private val blePermissionsGranted = mutableStateOf(false)
@@ -325,6 +326,16 @@ class OverlayService : LifecycleEnabledService() {
                 }
             }
         }
+        (application as com.spop.poverlay.GrupettoApplication).workouts?.let { workouts ->
+            workoutWindow = WorkoutWindow(this, this, this, onTap = workouts::togglePause)
+            lifecycleScope.launch {
+                repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                    combine(workouts.state, configurationVisible, configurationRepository.appearance) { run, configuring, appearance ->
+                        workoutWindow?.update(run.active && !configuring, run, appearance)
+                    }.collect {}
+                }
+            }
+        }
         //touchTarget.clipToPadding = false
         //Subscribe to Dialog view model and update views
         lifecycleScope.launch {
@@ -534,6 +545,8 @@ class OverlayService : LifecycleEnabledService() {
     private fun removeOverlayViews() {
         shifterWindows?.close()
         shifterWindows = null
+        workoutWindow?.close()
+        workoutWindow = null
         val wm = windowManager
         val hasViews = overlayView != null || touchTargetView != null
         if (wm != null && hasViews) {

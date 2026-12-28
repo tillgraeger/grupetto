@@ -114,6 +114,7 @@ class ConfigurationViewModel(
         val app = getApplication<Application>() as GrupettoApplication
         kotlinx.coroutines.withContext(Dispatchers.Main.immediate) { app.bikeCalibration.stopIfCollecting() }
         app.grupettoCalibration.flywheelTemperature.saveBeforeRestart()
+        app.workouts?.stop()
         app.sensorInterface.bikeControl?.stop()
         app.stopService(Intent(app, OverlayService::class.java))
         app.bleServer.stop()
@@ -181,6 +182,7 @@ class ConfigurationViewModel(
     val appConnected = bleServer.connectedAppCount.map { it > 0 }
     private val antPlusServer = (application as GrupettoApplication).antPlusServer
     private val bikeControl = (application as GrupettoApplication).sensorInterface.bikeControl
+    val workouts = (application as GrupettoApplication).workouts
     private val powerMeters = (application as GrupettoApplication).powerMeterManager
     private val calibration = (application as GrupettoApplication).bikeCalibration
     val calibrationSupported get() = calibration.supported
@@ -580,6 +582,7 @@ class ConfigurationViewModel(
     fun onQuitClicked() {
         isQuitting = true
         calibration.setEnabled(false)
+        workouts?.stop()
         bikeControl?.stop()
         powerMeters.stop()
         requestQuit.value = Unit

@@ -147,6 +147,9 @@ fun ConfigurationPage(viewModel: ConfigurationViewModel) {
                             ?: "Your ride, connected", color = Color(0xFF9EAEC0), fontSize = 14.sp,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
+                    if (viewModel.workouts != null && !diagnosticsOnly) {
+                        OutlinedButton({ dialog = "workouts" }, Modifier.heightIn(min = 48.dp).padding(end = 12.dp)) { Text("Workouts") }
+                    }
                     // Show/hide the metrics overlay while staying on settings; Close/Ride hides settings.
                     if (!running) {
                         if (!diagnosticsOnly) Button(viewModel::startOverlay, Modifier.heightIn(min = 48.dp)) { Text("Show metrics") }
@@ -352,6 +355,9 @@ fun ConfigurationPage(viewModel: ConfigurationViewModel) {
     }
     when (dialog) {
         "power" -> PowerMeterDialog(viewModel) { dialog = null }
+        "workouts" -> viewModel.workouts?.let { session ->
+            com.spop.poverlay.workout.WorkoutsDialog(session, { if (!running) viewModel.startOverlay() }) { dialog = null }
+        }
         "grupetto-calibration" -> SettingsDialog("Calibrate using power pedals", { dialog = null }, compact = true) {
             val calibration by viewModel.calibrationState.collectAsStateWithLifecycle()
             val captureSettings by viewModel.calibrationCaptureSettings.collectAsStateWithLifecycle()
