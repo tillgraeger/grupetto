@@ -9,7 +9,7 @@ import re
 import shutil
 import subprocess
 
-PRODUCTION_CERT = "61ae87b671ea3f4d8095440d4c826da6dc938e7a90bc8114bea9bb945b53a2bb"
+PRODUCTION_CERT = "fa2b145efdb2af24c40732ec5c12a0d0c19be19d7fefa983b66732c580785ee7"
 PACKAGE = "com.spop.poverlay"
 APK_NAME = "app-release.apk"
 MANIFEST_NAME = "apk-verification.json"
